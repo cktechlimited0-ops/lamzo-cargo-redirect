@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://muse.ai/s/lemzo-cargo-international-xrxp6p0xzoxkmpxf/s1XTICl1oaY8FkxKG7lWECoNmrHENSQZOuZSnE1pjxI",
+      "permanent": true
+    }
+  ]
+}

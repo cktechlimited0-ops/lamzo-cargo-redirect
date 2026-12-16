@@ -2,7 +2,7 @@
 export default function middleware(request) {
   const url = new URL(request.url);
   if (url.hostname.startsWith("admin.") && url.pathname === "/") {
-    url.pathname = "/admin.html";
+    url.pathname = "/admin";
     return new Response(null, {
       headers: { "x-middleware-rewrite": url.toString() },
     });

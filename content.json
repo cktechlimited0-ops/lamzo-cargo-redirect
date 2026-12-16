@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "announcement": {
+    "enabled": true,
+    "label": "Notice",
+    "phone": "+1 (513) 252-5274",
+    "text": "Prochain Cargo jeudi 17 Décembre à 11:00. Book:"
+  },
+  "trips": [
+    {
+      "active": false,
+      "contact": "+1 (513) 602-2705",
+      "date": "2026-12-01",
+      "from": "Cincinnati",
+      "id": "cincinnati-paris-dec",
+      "note": "Call to book.",
+      "to": "Paris",
+      "returnDate": "2026-12-15"
+    }
+  ],
+  "posts": [
+    {
+      "id": "prochain-cargo-dec-17",
+      "text": "Prochain Cargo jeudi 17 Décembre à 11:00. Drop off before departure at 1199 W Galbraith Rd, Cincinnati.",
+      "photo": "/images/cargo-dec-17.jpg",
+      "date": "2026-12-15",
+      "createdAt": "2026-12-15T14:38:00-05:00",
+      "mentionName": "",
+      "mentionLink": ""
+    }
+  ],
+  "hero": {
+    "facts": [
+      {
+        "label": "Air cargo:",
+        "value": "Mondays, 1:00 PM"
+      },
+      {
+        "label": "Dakar → USA:",
+        "value": "Mondays, 10:30 AM"
+      },
+      {
+        "label": "Open every day,",
+        "value": "7 AM to 11 PM"
+      }
+    ],
+    "image": "/images/storefront.jpg",
+    "imageAlt": "Lemzo Cargo Shipping Center storefront in Cincinnati",
+    "imageCaption": "Our shop at 1199 W Galbraith Rd, Cincinnati, OH 45231",
+    "lede": "Weekly air cargo to Senegal, Mali and Mauritania, plus sea containers and vehicles.",
+    "routes": [
+      {
+        "from": "Cincinnati (CVG)",
+        "to": "Dakar, Bamako, Nouakchott"
+      },
+      {
+        "from": "Dakar",
+        "to": "United States"
+      },
+      {
+        "from": "Sea freight",
+        "to": "Senegal, Mauritania, Mali"
+      }
+    ],
+    "taglineEnglish": "your package, our priority.",
+    "taglineFrench": "« Votre colis, notre priorité »",
+    "title": "International shipping from Cincinnati to West Africa"
+  },
+  "services": {
+    "heading": "Services",
+    "items": [
+      {
+        "description": "Cincinnati (CVG) → Dakar, Bamako, Nouakchott, and Dakar → USA.",
+        "note": "Every Monday",
+        "title": "Air cargo"
+      },
+      {
+        "description": "To Senegal, Mauritania and Mali.",
+        "note": "Every week",
+        "title": "Sea containers & vehicles"
+      },
+      {
+        "description": "Letters, packages, large boxes and 55-gallon barrels at our Cincinnati shop.",
+        "note": "1199 W Galbraith Rd",
+        "title": "Drop-off & barrels"
+      },
+      {
+        "description": "Domestic shipping from our shop via:",
+        "note": "FedEx, UPS, DHL, USPS",
+        "title": "Ship anywhere in the USA"
+      }
+    ],
+    "noteLabel": "Also in shop:",
+    "noteText": "Café Touba."
+  },
+  "departures": {
+    "heading": "Weekly departures",
+    "intro": "Drop packages off before departure time.",
+    "rows": [
+      {
+        "day": "Monday",
+        "departure": "1:00 PM",
+        "route": "Cincinnati (CVG) → Dakar, Bamako, Nouakchott"
+      },
+      {
+        "day": "Monday",
+        "departure": "10:30 AM",
+        "route": "Dakar → USA"
+      },
+      {
+        "day": "Every week",
+        "departure": "Weekly",
+        "route": "Sea containers + vehicles → Senegal, Mauritania, Mali"
+      }
+    ]
+  },
+  "how": {
+    "heading": "How it works",
+    "steps": [
+      {
+        "text": "Bring your package, box or vehicle to the shop.",
+        "title": "Drop off"
+      },
+      {
+        "text": "Air cargo Mondays; sea containers weekly.",
+        "title": "We ship it"
+      },
+      {
+        "text": "Your recipient picks up in Dakar, Bamako or Nouakchott.",
+        "title": "Pickup"
+      }
+    ]
+  },
+  "quote": {
+    "heading": "Request a quote",
+    "text": "Fill in the form. It opens WhatsApp with your request ready to send."
+  },
+  "contact": {
+    "addressLine1": "1199 W Galbraith Rd",
+    "addressLine2": "Cincinnati, OH 45231",
+    "hours": "Open every day, 7 AM to 11 PM",
+    "phones": [
+      {
+        "label": "Shop & WhatsApp",
+        "number": "+1 (513) 252-5274",
+        "whatsapp": true
+      },
+      {
+        "label": "GP / trips line (Paris)",
+        "number": "+1 (513) 602-2705",
+        "whatsapp": false
+      }
+    ],
+    "shopName": "Lemzo Cargo Shipping Center",
+    "tripNote": "GP Cincinnati → Paris: Dec 1 to Dec 15. Call to book."
+  },
+  "footer": {
+    "name": "Lemzo Cargo LLC",
+    "taglineEnglish": "your package, our priority.",
+    "taglineFrench": "« Votre colis, notre priorité »"
+  }
+}

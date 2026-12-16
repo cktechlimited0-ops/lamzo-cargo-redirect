@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "@vercel/blob": "2.6.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "lamzo-cargo-website",
+  "private": true,
+  "scripts": {
+    "check": "node --check lib/lemzo-admin.js && node --check lib/blob-store.js && node --check api/login.js && node --check api/logout.js && node --check api/content.js && node --check api/upload.js && node --check scripts/hash-password.mjs"
+  },
+  "version": "1.0.0"
+}

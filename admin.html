@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light" />
+  <title>Lemzo Cargo Admin</title>
+  <style>
+    :root {
+      --navy: #0a2456;
+      --navy-deep: #071a3e;
+      --gold: #c9920a;
+      --gold-text: #8a6400;
+      --ink: #1b2434;
+      --soft: #4d5a70;
+      --line: #d9dfe8;
+      --bg: #ffffff;
+      --panel: #f6f8fb;
+      --green: #1c7a43;
+      --green-dark: #145c31;
+      --red: #b3261e;
+      --notice-bg: #fdf6e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 17px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 120px; }
+    header { background: var(--navy-deep); color: #fff; }
+    .header-in { max-width: 860px; margin: 0 auto; padding: 18px 16px; display: flex; gap: 14px; align-items: center; }
+    .brand { margin-right: auto; line-height: 1.15; }
+    .brand strong { display: block; font-size: 1.35rem; letter-spacing: .02em; text-transform: uppercase; }
+    .brand strong em { color: var(--gold); font-style: normal; }
+    .brand span { color: #b9c8e6; font-size: .9rem; }
+    h1, h2, h3 { color: var(--navy); line-height: 1.2; }
+    h1 { font-size: 1.7rem; margin: 26px 0 8px; }
+    h2 { font-size: 1.35rem; margin: 0 0 6px; }
+    h3 { font-size: 1.05rem; margin: 18px 0 8px; }
+    p { margin: 0 0 14px; }
+    .muted { color: var(--soft); }
+    .card { background: var(--panel); border-radius: 8px; padding: 20px; margin: 18px 0; }
+    .card.white { background: #fff; border: 1px solid var(--line); }
+    label { display: block; font-weight: 700; margin: 14px 0 6px; }
+    input, textarea, select {
+      width: 100%; min-height: 54px; padding: 12px 14px;
+      border: 1px solid #b9c3d4; border-radius: 6px;
+      font: 400 17px system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #fff; color: var(--ink);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { outline: 3px solid rgba(10,36,86,.25); border-color: var(--navy); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 56px; padding: 13px 20px; border-radius: 7px;
+      border: 1px solid transparent; cursor: pointer;
+      font: 700 1.05rem system-ui, -apple-system, "Segoe UI", sans-serif;
+      text-decoration: none; text-align: center;
+    }
+    .btn:disabled { opacity: .55; cursor: wait; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-dark); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border-color: #b9c3d4; }
+    .btn-danger { background: #fff; color: var(--red); border-color: #e0aaa6; }
+    .btn-small { min-height: 48px; padding: 9px 14px; font-size: 1rem; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+    .actions .btn { min-height: 72px; font-size: 1.2rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .row .spacer { margin-left: auto; }
+    .status {
+      display: none; border-radius: 7px; padding: 14px 16px; margin: 18px 0;
+      font-weight: 650;
+    }
+    .status.show { display: block; }
+    .status.success { background: #e7f4ec; color: #145c31; }
+    .status.error { background: #fdecea; color: #7a1710; }
+    .status.info { background: var(--notice-bg); color: #4a3a05; }
+    .item { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin: 12px 0; }
+    .item img { width: 100%; max-height: 320px; object-fit: cover; border-radius: 6px; margin-bottom: 12px; }
+    .item-title { font-weight: 800; color: var(--navy); font-size: 1.08rem; }
+    .item-meta { color: var(--gold-text); font-weight: 700; margin-top: 4px; }
+    .item-text { white-space: pre-line; margin-top: 8px; }
+    .check {
+      display: flex; gap: 12px; align-items: center; min-height: 56px;
+      background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 10px 14px;
+      font-weight: 700; cursor: pointer;
+    }
+    .check input { width: 28px; height: 28px; min-height: 28px; flex: none; }
+    details { background: var(--panel); border-radius: 8px; padding: 6px 20px 20px; margin: 16px 0; }
+    summary { cursor: pointer; font-weight: 800; color: var(--navy); font-size: 1.15rem; padding: 16px 0 6px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .preview { width: 100%; max-height: 340px; object-fit: cover; border-radius: 7px; margin-top: 10px; background: #e8edf5; }
+    .savebar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+      background: rgba(255,255,255,.96); border-top: 1px solid var(--line);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+    .savebar-in { max-width: 860px; margin: 0 auto; display: flex; gap: 12px; align-items: center; }
+    .savebar .btn { flex: 1; min-height: 60px; font-size: 1.12rem; }
+    .dirty { color: var(--soft); font-size: .95rem; min-width: 110px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 620px) {
+      .actions, .grid2 { grid-template-columns: 1fr; }
+      .card, details { padding-left: 16px; padding-right: 16px; }
+      .dirty { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-in">
+      <div class="brand">
+        <strong>Lemzo <em>Cargo</em></strong>
+        <span>Website admin / Administration du site</span>
+      </div>
+      <button class="btn btn-outline btn-small" id="logout-button" type="button" hidden>Log out</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+
+    <section id="login-view" class="card" hidden>
+      <h1>Log in</h1>
+      <p class="muted">Use your admin email and password.</p>
+      <form id="login-form">
+        <label for="login-email">Email</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" required />
+        <label for="login-password">Password / Mot de passe</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+        <p style="margin-top:18px"><button class="btn btn-green" type="submit" style="width:100%">Log in</button></p>
+      </form>
+    </section>
+
+    <section id="dashboard-view" hidden>
+      <h1>Post to the website</h1>
+      <p class="muted">Publish a post or a trip. It goes live right away, no waiting.</p>
+
+      <div class="actions">
+        <button class="btn btn-green" type="button" data-action="new-post">＋ New Post</button>
+        <button class="btn btn-navy" type="button" data-action="new-trip">＋ New Trip</button>
+      </div>
+
+      <section class="card" id="post-composer" hidden>
+        <h2 id="post-composer-title">New Post / Nouveau message</h2>
+        <label for="post-photo">Photo (optional)</label>
+        <input id="post-photo" type="file" accept="image/jpeg,image/png,image/webp" />
+        <img class="preview" id="post-photo-preview" alt="Post photo preview" hidden />
+        <div class="row" style="margin-top:10px">
+          <button class="btn btn-outline btn-small" type="button" data-action="remove-post-photo" id="remove-post-photo" hidden>Remove photo</button>
+        </div>
+        <label for="post-text">Text (optional) / Texte (optionnel)</label>
+        <textarea id="post-text" placeholder="Write like WhatsApp... Example: New container leaving Friday. Bring your boxes before 6 PM. A photo alone is fine too."></textarea>
+        <label for="post-mention-name">Mention a business (optional) / Mentionner un commerce</label>
+        <input id="post-mention-name" type="text" placeholder="Example: Kebe Mechanic" />
+        <label for="post-mention-link">Their website, phone, or email (optional)</label>
+        <input id="post-mention-link" type="text" placeholder="Example: instagram.com/kebemechanic, +1 (513) 555-0100, or info@kebemechanic.com" />
+        <label for="post-date">Date</label>
+        <input id="post-date" type="date" />
+        <div class="row" style="margin-top:18px">
+          <button class="btn btn-green" type="button" data-action="publish-post" id="publish-post-button" style="flex:1">Publish post</button>
+          <button class="btn btn-outline" type="button" data-action="cancel-post">Cancel</button>
+        </div>
+      </section>
+
+      <section class="card white">
+        <h2>Posts / Messages</h2>
+        <p class="muted">Newest first. Delete removes it from the website right away.</p>
+        <div id="posts-list"></div>
+      </section>
+
+      <section class="card" id="trip-composer" hidden>
+        <h2 id="trip-composer-title">New Trip / Nouveau voyage</h2>
+        <div class="grid2">
+          <div>
+            <label for="trip-from">From / Départ</label>
+            <input id="trip-from" type="text" placeholder="Cincinnati" />
+          </div>
+          <div>
+            <label for="trip-to">To / Destination</label>
+            <input id="trip-to" type="text" placeholder="Dakar" />
+          </div>
+        </div>
+        <div class="grid2">
+          <div>
+            <label for="trip-date">Trip date / Date du voyage</label>
+            <input id="trip-date" type="date" />
+          </div>
+          <div>
+            <label for="trip-return-date">Return date (optional) / Date de retour</label>
+            <input id="trip-return-date" type="date" />
+          </div>
+        </div>
+        <label for="trip-note">Note or price / Note ou prix</label>
+        <input id="trip-note" type="text" placeholder="Example: Space available. Call to book." />
+        <label for="trip-contact">Phone / WhatsApp</label>
+        <input id="trip-contact" type="tel" placeholder="+1 (513) 252-5274" />
+        <label class="check" style="margin-top:16px">
+          <input id="trip-active" type="checkbox" checked />
+          <span>Show on website / Afficher sur le site</span>
+        </label>
+        <div class="row" style="margin-top:18px">
+          <button class="btn btn-navy" type="button" data-action="publish-trip" id="publish-trip-button" style="flex:1">Publish trip</button>
+          <button class="btn btn-outline" type="button" data-action="cancel-trip">Cancel</button>
+        </div>
+      </section>
+
+      <section class="card white">
+        <h2>Trips / Voyages GP</h2>
+        <p class="muted">Add upcoming trips. Delete past trips.</p>
+        <div id="trips-list"></div>
+      </section>
+
+      <details>
+        <summary>Announcement / Annonce</summary>
+        <label class="check">
+          <input type="checkbox" data-path="announcement.enabled" />
+          <span>Show announcement on website</span>
+        </label>
+        <label>Label</label>
+        <input type="text" data-path="announcement.label" />
+        <label>Announcement text</label>
+        <textarea data-path="announcement.text"></textarea>
+        <label>Phone</label>
+        <input type="tel" data-path="announcement.phone" />
+      </details>
+
+      <details>
+        <summary>Shop photo / Photo du magasin</summary>
+        <img class="preview" id="hero-preview" alt="Shop photo preview" />
+        <label for="hero-photo">Replace shop photo</label>
+        <input id="hero-photo" type="file" accept="image/jpeg,image/png,image/webp" />
+        <div class="row" style="margin-top:14px">
+          <button class="btn btn-green" type="button" data-action="upload-hero">Upload photo and publish</button>
+        </div>
+        <label>Photo caption</label>
+        <input type="text" data-path="hero.imageCaption" />
+        <label>Photo description</label>
+        <input type="text" data-path="hero.imageAlt" />
+      </details>
+
+      <details>
+        <summary>Site text / Texte du site</summary>
+
+        <h3>Main title</h3>
+        <label>Title</label>
+        <input type="text" data-path="hero.title" />
+        <label>French tagline</label>
+        <input type="text" data-path="hero.taglineFrench" />
+        <label>English tagline</label>
+        <input type="text" data-path="hero.taglineEnglish" />
+        <label>Intro text</label>
+        <textarea data-path="hero.lede"></textarea>
+
+        <h3>Routes</h3>
+        <div id="routes-editor"></div>
+        <button class="btn btn-outline btn-small" type="button" data-action="add-route">＋ Add route</button>
+
+        <h3>Quick facts</h3>
+        <div id="facts-editor"></div>
+        <button class="btn btn-outline btn-small" type="button" data-action="add-fact">＋ Add fact</button>
+
+        <h3>Services</h3>
+        <label>Services heading</label>
+        <input type="text" data-path="services.heading" />
+        <div id="services-editor"></div>
+        <button class="btn btn-outline btn-small" type="button" data-action="add-service">＋ Add service</button>
+        <label>Services note label</label>
+        <input type="text" data-path="services.noteLabel" />
+        <label>Services note text</label>
+        <input type="text" data-path="services.noteText" />
+
+        <h3>Weekly departures</h3>
+        <label>Heading</label>
+        <input type="text" data-path="departures.heading" />
+        <label>Intro</label>
+        <input type="text" data-path="departures.intro" />
+        <div id="departures-editor"></div>
+        <button class="btn btn-outline btn-small" type="button" data-action="add-departure">＋ Add departure</button>
+
+        <h3>How it works</h3>
+        <label>Heading</label>
+        <input type="text" data-path="how.heading" />
+        <div id="steps-editor"></div>
+
+        <h3>Quote form</h3>
+        <label>Heading</label>
+        <input type="text" data-path="quote.heading" />
+        <label>Text</label>
+        <textarea data-path="quote.text"></textarea>
+      </details>
+
+      <details>
+        <summary>Shop, hours and phones</summary>
+        <label>Shop name</label>
+        <input type="text" data-path="contact.shopName" />
+        <label>Address line 1</label>
+        <input type="text" data-path="contact.addressLine1" />
+        <label>Address line 2</label>
+        <input type="text" data-path="contact.addressLine2" />
+        <label>Hours / Horaires</label>
+        <input type="text" data-path="contact.hours" />
+        <h3>Phone numbers</h3>
+        <div id="phones-editor"></div>
+        <button class="btn btn-outline btn-small" type="button" data-action="add-phone">＋ Add phone</button>
+        <label>Trip note under phones</label>
+        <textarea data-path="contact.tripNote"></textarea>
+        <h3>Footer</h3>
+        <label>Footer name</label>
+        <input type="text" data-path="footer.name" />
+        <label>Footer French tagline</label>
+        <input type="text" data-path="footer.taglineFrench" />
+        <label>Footer English tagline</label>
+        <input type="text" data-path="footer.taglineEnglish" />
+      </details>
+    </section>
+  </main>
+
+  <div class="savebar" id="savebar" hidden>
+    <div class="savebar-in">
+      <span class="dirty" id="dirty-label">Saved</span>
+      <button class="btn btn-green" type="button" data-action="save-site" id="save-button">Save changes</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      var state = {
+        content: null,
+        version: "",
+        email: "",
+        dirty: false,
+        editingPostId: "",
+        postPhotoUrl: "",
+        editingTripIndex: -1
+      };
+
+      function $(id) { return document.getElementById(id); }
+      function escapeHtml(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function todayLocal() {
+        var now = new Date();
+        var month = String(now.getMonth() + 1).padStart(2, "0");
+        var day = String(now.getDate()).padStart(2, "0");
+        return now.getFullYear() + "-" + month + "-" + day;
+      }
+      function formatDate(date) {
+        if (!date) return "";
+        var parsed = new Date(date + "T12:00:00Z");
+        if (isNaN(parsed.getTime())) return date;
+        return parsed.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+      }
+      function setStatus(message, type) {
+        var box = $("status");
+        box.textContent = message || "";
+        box.className = "status" + (message ? " show " + (type || "info") : "");
+        if (message) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      function markDirty() {
+        state.dirty = true;
+        $("dirty-label").textContent = "Not saved yet";
+      }
+      function markSaved() {
+        state.dirty = false;
+        $("dirty-label").textContent = "Saved";
+      }
+      function getPath(object, path) {
+        return path.split(".").reduce(function (value, key) { return value == null ? "" : value[key]; }, object);
+      }
+      function setPath(object, path, value) {
+        var keys = path.split(".");
+        var target = object;
+        for (var i = 0; i < keys.length - 1; i++) target = target[keys[i]];
+        target[keys[keys.length - 1]] = value;
+      }
+      async function api(path, options) {
+        var response = await fetch(path, Object.assign({
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" }
+        }, options || {}));
+        var data = {};
+        try { data = await response.json(); } catch (e) { data = {}; }
+        if (!response.ok || data.ok === false) {
+          throw new Error(data.error || "Something went wrong. Please try again.");
+        }
+        return data;
+      }
+      async function saveContent(successMessage) {
+        var data = await api("/api/content", {
+          method: "PUT",
+          body: JSON.stringify({ content: state.content, baseVersion: state.version })
+        });
+        state.content = data.content;
+        state.version = data.version;
+        markSaved();
+        renderAll();
+        setStatus(successMessage || data.message || "Published. It is live now.", "success");
+        return data;
+      }
+      function setBusy(button, busy, label) {
+        if (!button) return;
+        if (busy) {
+          button.dataset.originalText = button.textContent;
+          button.textContent = label || "Working...";
+          button.disabled = true;
+        } else {
+          button.textContent = button.dataset.originalText || button.textContent;
+          button.disabled = false;
+        }
+      }
+
+      function fieldHtml(collection, index, field, label, value, type) {
+        return '<label>' + escapeHtml(label) + '</label>' +
+          '<input type="' + escapeHtml(type || "text") + '" value="' + escapeHtml(value || "") + '"' +
+          ' data-collection="' + escapeHtml(collection) + '" data-index="' + index + '" data-field="' + escapeHtml(field) + '" />';
+      }
+      function textareaHtml(collection, index, field, label, value) {
+        return '<label>' + escapeHtml(label) + '</label>' +
+          '<textarea data-collection="' + escapeHtml(collection) + '" data-index="' + index + '" data-field="' + escapeHtml(field) + '">' +
+          escapeHtml(value || "") + '</textarea>';
+      }
+      function removeButton(action, index, label) {
+        return '<div class="row" style="margin-top:12px"><button class="btn btn-danger btn-small" type="button" data-action="' +
+          escapeHtml(action) + '" data-index="' + index + '">' + escapeHtml(label || "Delete") + '</button></div>';
+      }
+
+      function renderPosts() {
+        var box = $("posts-list");
+        var posts = state.content.posts || [];
+        if (!posts.length) {
+          box.innerHTML = '<p class="muted">No posts yet. Tap New Post to add the first one.</p>';
+          return;
+        }
+        box.innerHTML = posts.map(function (post) {
+          return '<article class="item">' +
+            (post.photo ? '<img src="' + escapeHtml(post.photo) + '" alt="Post photo" />' : '') +
+            '<div class="item-meta">' + escapeHtml(formatDate(post.date)) + '</div>' +
+            (post.text ? '<div class="item-text">' + escapeHtml(post.text) + '</div>' : '') +
+            (post.mentionName || post.mentionLink ? '<div class="muted" style="margin-top:6px">Mentioning: ' + escapeHtml(post.mentionName || post.mentionLink) + (post.mentionName && post.mentionLink ? ' · ' + escapeHtml(post.mentionLink) : '') + '</div>' : '') +
+            '<div class="row" style="margin-top:14px">' +
+              '<button class="btn btn-outline btn-small" type="button" data-action="edit-post" data-id="' + escapeHtml(post.id) + '">Edit</button>' +
+              '<button class="btn btn-danger btn-small" type="button" data-action="delete-post" data-id="' + escapeHtml(post.id) + '">Delete</button>' +
+            '</div></article>';
+        }).join("");
+      }
+
+      function renderTrips() {
+        var box = $("trips-list");
+        var trips = state.content.trips || [];
+        if (!trips.length) {
+          box.innerHTML = '<p class="muted">No trips yet. Tap New Trip to add one.</p>';
+          return;
+        }
+        box.innerHTML = trips.map(function (trip, index) {
+          return '<article class="item">' +
+            '<div class="item-title">' + escapeHtml(trip.from) + ' → ' + escapeHtml(trip.to) + '</div>' +
+            (trip.date ? '<div class="item-meta">' + escapeHtml(formatDate(trip.date) + (trip.returnDate ? ' · return ' + formatDate(trip.returnDate) : '')) + '</div>' : '') +
+            (trip.note ? '<div class="item-text">' + escapeHtml(trip.note) + '</div>' : '') +
+            (trip.contact ? '<div class="muted" style="margin-top:6px">' + escapeHtml(trip.contact) + '</div>' : '') +
+            '<div class="muted" style="margin-top:6px">' + (trip.active ? 'Showing on website' : 'Hidden from website') + '</div>' +
+            '<div class="row" style="margin-top:14px">' +
+              '<button class="btn btn-outline btn-small" type="button" data-action="edit-trip" data-index="' + index + '">Edit</button>' +
+              '<button class="btn btn-outline btn-small" type="button" data-action="toggle-trip" data-index="' + index + '">' + (trip.active ? 'Hide' : 'Show') + '</button>' +
+              '<button class="btn btn-danger btn-small" type="button" data-action="delete-trip" data-index="' + index + '">Delete</button>' +
+            '</div></article>';
+        }).join("");
+      }
+
+      function renderRepeaters() {
+        $("routes-editor").innerHTML = state.content.hero.routes.map(function (route, index) {
+          return '<div class="item">' +
+            fieldHtml("hero.routes", index, "from", "From", route.from) +
+            fieldHtml("hero.routes", index, "to", "To", route.to) +
+            removeButton("remove-route", index, "Delete route") + '</div>';
+        }).join("");
+
+        $("facts-editor").innerHTML = state.content.hero.facts.map(function (fact, index) {
+          return '<div class="item">' +
+            fieldHtml("hero.facts", index, "label", "Label", fact.label) +
+            fieldHtml("hero.facts", index, "value", "Value", fact.value) +
+            removeButton("remove-fact", index, "Delete fact") + '</div>';
+        }).join("");
+
+        $("services-editor").innerHTML = state.content.services.items.map(function (item, index) {
+          return '<div class="item">' +
+            fieldHtml("services.items", index, "title", "Service title", item.title) +
+            textareaHtml("services.items", index, "description", "Description", item.description) +
+            fieldHtml("services.items", index, "note", "Note or price", item.note) +
+            removeButton("remove-service", index, "Delete service") + '</div>';
+        }).join("");
+
+        $("departures-editor").innerHTML = state.content.departures.rows.map(function (row, index) {
+          return '<div class="item">' +
+            fieldHtml("departures.rows", index, "day", "Day", row.day) +
+            fieldHtml("departures.rows", index, "route", "Route", row.route) +
+            fieldHtml("departures.rows", index, "departure", "Departure time", row.departure) +
+            removeButton("remove-departure", index, "Delete departure") + '</div>';
+        }).join("");
+
+        $("steps-editor").innerHTML = state.content.how.steps.map(function (step, index) {
+          return '<div class="item">' +
+            fieldHtml("how.steps", index, "title", "Step title", step.title) +
+            textareaHtml("how.steps", index, "text", "Step text", step.text) +
+            '</div>';
+        }).join("");
+
+        $("phones-editor").innerHTML = state.content.contact.phones.map(function (phone, index) {
+          return '<div class="item">' +
+            fieldHtml("contact.phones", index, "label", "Label", phone.label) +
+            fieldHtml("contact.phones", index, "number", "Number", phone.number, "tel") +
+            '<label class="check" style="margin-top:14px"><input type="checkbox" ' + (phone.whatsapp ? 'checked ' : '') +
+              'data-collection="contact.phones" data-index="' + index + '" data-field="whatsapp" />' +
+              '<span>This number is on WhatsApp</span></label>' +
+            removeButton("remove-phone", index, "Delete phone") + '</div>';
+        }).join("");
+      }
+
+      function renderSimpleFields() {
+        document.querySelectorAll("[data-path]").forEach(function (input) {
+          var value = getPath(state.content, input.dataset.path);
+          if (input.type === "checkbox") input.checked = Boolean(value);
+          else input.value = value == null ? "" : value;
+        });
+        var heroPreview = $("hero-preview");
+        heroPreview.src = state.content.hero.image || "/images/storefront.jpg";
+      }
+
+      function renderAll() {
+        if (!state.content) return;
+        renderPosts();
+        renderTrips();
+        renderRepeaters();
+        renderSimpleFields();
+      }
+
+      function showLogin() {
+        $("login-view").hidden = false;
+        $("dashboard-view").hidden = true;
+        $("savebar").hidden = true;
+        $("logout-button").hidden = true;
+      }
+      function showDashboard() {
+        $("login-view").hidden = true;
+        $("dashboard-view").hidden = false;
+        $("savebar").hidden = false;
+        $("logout-button").hidden = false;
+        renderAll();
+      }
+
+      async function loadContent() {
+        var data = await api("/api/content", { method: "GET" });
+        state.content = data.content;
+        state.version = data.version;
+        state.email = data.email || "";
+        markSaved();
+        return data;
+      }
+
+      async function init() {
+        try {
+          var data = await loadContent();
+          if (data.authenticated) showDashboard();
+          else showLogin();
+        } catch (error) {
+          showLogin();
+          setStatus(error.message, "error");
+        }
+      }
+
+      $("login-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var button = event.target.querySelector("button[type=submit]");
+        setBusy(button, true, "Logging in...");
+        try {
+          await api("/api/login", {
+            method: "POST",
+            body: JSON.stringify({ email: $("login-email").value, password: $("login-password").value })
+          });
+          $("login-password").value = "";
+          await loadContent();
+          showDashboard();
+          setStatus("Welcome. Tap New Post or New Trip to publish.", "success");
+        } catch (error) {
+          setStatus(error.message, "error");
+        } finally {
+          setBusy(button, false);
+        }
+      });
+
+      $("logout-button").addEventListener("click", async function () {
+        try { await api("/api/logout", { method: "POST", body: "{}" }); } catch (e) {}
+        state.content = null;
+        showLogin();
+        setStatus("Logged out.", "info");
+      });
+
+      document.addEventListener("input", function (event) {
+        var input = event.target;
+        if (!state.content || !input.dataset) return;
+        if (input.dataset.path) {
+          setPath(state.content, input.dataset.path, input.type === "checkbox" ? input.checked : input.value);
+          markDirty();
+        } else if (input.dataset.collection) {
+          var list = getPath(state.content, input.dataset.collection);
+          var item = list[Number(input.dataset.index)];
+          if (item) {
+            item[input.dataset.field] = input.type === "checkbox" ? input.checked : input.value;
+            markDirty();
+          }
+        }
+      });
+      document.addEventListener("change", function (event) {
+        var input = event.target;
+        if (input.id === "post-photo" && input.files && input.files[0]) {
+          var preview = $("post-photo-preview");
+          preview.src = URL.createObjectURL(input.files[0]);
+          preview.hidden = false;
+          $("remove-post-photo").hidden = false;
+        }
+      });
+
+      function resizeImage(file) {
+        return new Promise(function (resolve, reject) {
+          var image = new Image();
+          var objectUrl = URL.createObjectURL(file);
+          image.onload = function () {
+            URL.revokeObjectURL(objectUrl);
+            var maxSize = 1600;
+            var scale = Math.min(1, maxSize / Math.max(image.width, image.height));
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(image.width * scale));
+            canvas.height = Math.max(1, Math.round(image.height * scale));
+            canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(function (blob) {
+              if (!blob) reject(new Error("Could not prepare that photo. Please try another photo."));
+              else resolve(blob);
+            }, "image/jpeg", 0.85);
+          };
+          image.onerror = function () {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error("Could not read that photo. Please try a JPG, PNG, or WebP photo."));
+          };
+          image.src = objectUrl;
+        });
+      }
+      function blobToBase64(blob) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function () { resolve(String(reader.result).split(",")[1] || ""); };
+          reader.onerror = function () { reject(new Error("Could not read that photo.")); };
+          reader.readAsDataURL(blob);
+        });
+      }
+      async function uploadPhoto(file, kind) {
+        var prepared = file;
+        try { prepared = await resizeImage(file); } catch (e) {
+          if (file.size > 3 * 1024 * 1024) throw e;
+        }
+        var dataBase64 = await blobToBase64(prepared);
+        var data = await api("/api/upload", {
+          method: "POST",
+          body: JSON.stringify({
+            kind: kind,
+            contentType: prepared.type || file.type,
+            dataBase64: dataBase64
+          })
+        });
+        return data.url;
+      }
+
+      function openPostComposer(post) {
+        state.editingPostId = post ? post.id : "";
+        state.postPhotoUrl = post ? (post.photo || "") : "";
+        $("post-composer-title").textContent = post ? "Edit Post / Modifier le message" : "New Post / Nouveau message";
+        $("post-text").value = post ? post.text || "" : "";
+        $("post-mention-name").value = post ? post.mentionName || "" : "";
+        $("post-mention-link").value = post ? post.mentionLink || "" : "";
+        $("post-date").value = post ? post.date : todayLocal();
+        $("post-photo").value = "";
+        var preview = $("post-photo-preview");
+        if (state.postPhotoUrl) {
+          preview.src = state.postPhotoUrl;
+          preview.hidden = false;
+          $("remove-post-photo").hidden = false;
+        } else {
+          preview.hidden = true;
+          preview.removeAttribute("src");
+          $("remove-post-photo").hidden = true;
+        }
+        $("publish-post-button").textContent = post ? "Publish changes" : "Publish post";
+        $("post-composer").hidden = false;
+        $("post-composer").scrollIntoView({ behavior: "smooth", block: "start" });
+        $("post-text").focus();
+      }
+      function closePostComposer() {
+        $("post-composer").hidden = true;
+        state.editingPostId = "";
+        state.postPhotoUrl = "";
+      }
+      function openTripComposer(trip, index) {
+        state.editingTripIndex = typeof index === "number" ? index : -1;
+        $("trip-composer-title").textContent = trip ? "Edit Trip / Modifier le voyage" : "New Trip / Nouveau voyage";
+        $("trip-from").value = trip ? trip.from || "" : "";
+        $("trip-to").value = trip ? trip.to || "" : "";
+        $("trip-date").value = trip && /^\d{4}-\d{2}-\d{2}$/.test(trip.date || "") ? trip.date : "";
+        $("trip-return-date").value = trip ? trip.returnDate || "" : "";
+        $("trip-note").value = trip ? trip.note || "" : "";
+        $("trip-contact").value = trip ? trip.contact || "" : ((state.content.contact.phones[0] || {}).number || "");
+        $("trip-active").checked = trip ? Boolean(trip.active) : true;
+        $("publish-trip-button").textContent = trip ? "Publish changes" : "Publish trip";
+        $("trip-composer").hidden = false;
+        $("trip-composer").scrollIntoView({ behavior: "smooth", block: "start" });
+        $("trip-from").focus();
+      }
+      function closeTripComposer() {
+        $("trip-composer").hidden = true;
+        state.editingTripIndex = -1;
+      }
+
+      document.addEventListener("click", async function (event) {
+        var button = event.target.closest("[data-action]");
+        if (!button || !state.content) return;
+        var action = button.dataset.action;
+        var index = Number(button.dataset.index);
+        try {
+          if (action === "new-post") { openPostComposer(null); return; }
+          if (action === "cancel-post") { closePostComposer(); return; }
+          if (action === "remove-post-photo") {
+            state.postPhotoUrl = "";
+            $("post-photo").value = "";
+            $("post-photo-preview").hidden = true;
+            button.hidden = true;
+            return;
+          }
+          if (action === "edit-post") {
+            var post = state.content.posts.find(function (item) { return item.id === button.dataset.id; });
+            if (post) openPostComposer(post);
+            return;
+          }
+          if (action === "delete-post") {
+            if (!window.confirm("Delete this post from the website?")) return;
+            setBusy(button, true, "Deleting...");
+            state.content.posts = state.content.posts.filter(function (item) { return item.id !== button.dataset.id; });
+            await saveContent("Post deleted. It is off the website now.");
+            return;
+          }
+          if (action === "publish-post") {
+            var text = $("post-text").value.trim();
+            var mentionName = $("post-mention-name").value.trim();
+            var mentionLink = $("post-mention-link").value.trim();
+            var file = $("post-photo").files && $("post-photo").files[0];
+            if (!text && !file && !state.postPhotoUrl) {
+              setStatus("Write something or pick a photo first.", "error");
+              return;
+            }
+            setBusy(button, true, file ? "Uploading photo..." : "Publishing...");
+            var photoUrl = state.postPhotoUrl;
+            if (file) photoUrl = await uploadPhoto(file, "posts");
+            var date = $("post-date").value || todayLocal();
+            if (state.editingPostId) {
+              var existing = state.content.posts.find(function (item) { return item.id === state.editingPostId; });
+              if (!existing) throw new Error("That post is no longer there. Please reload the dashboard.");
+              existing.text = text;
+              existing.photo = photoUrl;
+              existing.date = date;
+              existing.mentionName = mentionName;
+              existing.mentionLink = mentionLink;
+            } else {
+              state.content.posts.unshift({
+                id: "post-" + Date.now().toString(36),
+                text: text,
+                photo: photoUrl,
+                date: date,
+                mentionName: mentionName,
+                mentionLink: mentionLink,
+                createdAt: new Date().toISOString()
+              });
+            }
+            await saveContent("Published. Your post is live now.");
+            closePostComposer();
+            return;
+          }
+
+          if (action === "new-trip") { openTripComposer(null, -1); return; }
+          if (action === "cancel-trip") { closeTripComposer(); return; }
+          if (action === "edit-trip") { openTripComposer(state.content.trips[index], index); return; }
+          if (action === "toggle-trip") {
+            setBusy(button, true, "Saving...");
+            state.content.trips[index].active = !state.content.trips[index].active;
+            await saveContent(state.content.trips[index].active ? "Trip is showing on the website now." : "Trip is hidden from the website now.");
+            return;
+          }
+          if (action === "delete-trip") {
+            if (!window.confirm("Delete this trip from the website?")) return;
+            setBusy(button, true, "Deleting...");
+            state.content.trips.splice(index, 1);
+            await saveContent("Trip deleted. It is off the website now.");
+            return;
+          }
+          if (action === "publish-trip") {
+            var trip = {
+              id: state.editingTripIndex >= 0 ? state.content.trips[state.editingTripIndex].id : "trip-" + Date.now().toString(36),
+              from: $("trip-from").value.trim(),
+              to: $("trip-to").value.trim(),
+              date: $("trip-date").value,
+              returnDate: $("trip-return-date").value,
+              note: $("trip-note").value.trim(),
+              contact: $("trip-contact").value.trim(),
+              active: $("trip-active").checked
+            };
+            if (!trip.from || !trip.to) {
+              setStatus("Add From and To for the trip first.", "error");
+              return;
+            }
+            if (!trip.date) {
+              setStatus("Pick the trip date on the calendar first.", "error");
+              return;
+            }
+            if (trip.returnDate && trip.returnDate < trip.date) {
+              setStatus("The return date must be on or after the trip date.", "error");
+              return;
+            }
+            setBusy(button, true, "Publishing...");
+            if (state.editingTripIndex >= 0) state.content.trips[state.editingTripIndex] = trip;
+            else state.content.trips.unshift(trip);
+            await saveContent("Published. Your trip is live now.");
+            closeTripComposer();
+            return;
+          }
+
+          if (action === "upload-hero") {
+            var heroFile = $("hero-photo").files && $("hero-photo").files[0];
+            if (!heroFile) { setStatus("Pick a shop photo first.", "error"); return; }
+            setBusy(button, true, "Uploading photo...");
+            state.content.hero.image = await uploadPhoto(heroFile, "images");
+            await saveContent("Shop photo published. It is live now.");
+            $("hero-photo").value = "";
+            return;
+          }
+          if (action === "save-site") {
+            setBusy(button, true, "Saving...");
+            await saveContent("Saved. Your changes are live now.");
+            return;
+          }
+
+          var structural = {
+            "add-route": function () { state.content.hero.routes.push({ from: "", to: "" }); },
+            "remove-route": function () { state.content.hero.routes.splice(index, 1); },
+            "add-fact": function () { state.content.hero.facts.push({ label: "", value: "" }); },
+            "remove-fact": function () { state.content.hero.facts.splice(index, 1); },
+            "add-service": function () { state.content.services.items.push({ title: "", description: "", note: "" }); },
+            "remove-service": function () { state.content.services.items.splice(index, 1); },
+            "add-departure": function () { state.content.departures.rows.push({ day: "", route: "", departure: "" }); },
+            "remove-departure": function () { state.content.departures.rows.splice(index, 1); },
+            "add-phone": function () { state.content.contact.phones.push({ label: "", number: "", whatsapp: false }); },
+            "remove-phone": function () { state.content.contact.phones.splice(index, 1); }
+          };
+          if (structural[action]) {
+            structural[action]();
+            markDirty();
+            renderRepeaters();
+          }
+        } catch (error) {
+          setStatus(error.message, "error");
+          // Only reload after a version conflict, so ordinary validation errors keep the user's edits on screen.
+          if (/changed since/i.test(error.message)) {
+            try {
+              var data = await loadContent();
+              if (data.authenticated) renderAll();
+            } catch (e) {}
+          }
+        } finally {
+          setBusy(button, false);
+        }
+      });
+
+      init();
+    })();
+  </script>
+</body>
+</html>
